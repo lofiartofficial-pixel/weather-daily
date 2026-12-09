@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Weather Daily – Automated Daily Weather Intelligence & AI Visual Forecasts</title>
+  <meta name="description" content="Weather Daily delivers daily localized weather updates, forecasts and AI-generated visual summaries for social media creators and communities." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌤️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['-apple-system','BlinkMacSystemFont','"SF Pro Display"','"Google Sans"','Inter','system-ui','sans-serif'] } } } };
+  </script>
+
+  <style>
+    /* Apple-style neutrals + Google Material-style tonal containers */
+    :root {
+      --bg: #f5f7fa; --surface: #ffffff; --text: #1d1d1f; --muted: #5f6368; --line: rgba(0,0,0,.08);
+      --primary: #0b6bcb; --primary-ink: #ffffff;
+      --blue-c: #e3f0ff; --blue-i: #0b57d0;
+      --amber-c: #fff1d6; --amber-i: #b25e00;
+      --teal-c: #d7f5ef; --teal-i: #00695c;
+      --nav: rgba(245,247,250,.78);
+      --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(31,41,55,.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1116; --surface: #171b22; --text: #f2f4f8; --muted: #a8b0bd; --line: rgba(255,255,255,.10);
+        --primary: #6cb3ff; --primary-ink: #04213f;
+        --blue-c: #14304f; --blue-i: #9fcbff;
+        --amber-c: #3d2c0d; --amber-i: #ffc46b;
+        --teal-c: #0f3a35; --teal-i: #7fe3d3;
+        --nav: rgba(14,17,22,.78);
+        --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+      }
+    }
+    body { background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+    .muted { color: var(--muted); }
+    .surface { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .nav { background: var(--nav); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--line); }
+    .chip { background: var(--blue-c); color: var(--blue-i); }
+    .btn { background: var(--primary); color: var(--primary-ink); }
+    .btn:hover { filter: brightness(1.08); }
+    .btn-tonal { background: var(--blue-c); color: var(--blue-i); }
+    .btn-tonal:hover { filter: brightness(.97); }
+    .ico { width: 3rem; height: 3rem; border-radius: 9999px; display: grid; place-items: center; font-size: 1.4rem; }
+
+    /* The one expressive moment: a sunrise sky card */
+    .sky-card { background: linear-gradient(160deg, #1c5fb8 0%, #4aa3ec 48%, #ffc46b 100%); color: #fff; box-shadow: 0 24px 60px rgba(28,95,184,.28); }
+    .sky-card .pill { background: rgba(255,255,255,.18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
+    .tabs { background: var(--bg); border: 1px solid var(--line); }
+    .tab { color: var(--muted); }
+    .tab[aria-selected="true"] { background: var(--primary); color: var(--primary-ink); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 10px; }
+    section[id] { scroll-margin-top: 4.5rem; }
+
+    .prose-legal h3 { font-weight: 700; font-size: 1.05rem; margin: 1.75rem 0 .5rem; }
+    .prose-legal p, .prose-legal li { color: var(--muted); line-height: 1.75; }
+    .prose-legal ul { list-style: disc; padding-left: 1.25rem; }
+    .prose-legal li { margin: .3rem 0; }
+    .prose-legal a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } * { transition: none !important; } }
+  </style>
+</head>
+
+<body class="font-sans">
+
+  <header class="nav sticky top-0 z-50">
+    <nav class="mx-auto flex h-14 max-w-5xl items-center justify-between px-5" aria-label="Main">
+      <a href="#home" class="flex items-center gap-2 font-semibold"><span aria-hidden="true">🌤️</span> Weather Daily</a>
+      <div class="flex items-center gap-1 text-sm">
+        <a href="#features" class="muted rounded-full px-3 py-1.5 hover:opacity-70">Features</a>
+        <a href="#terms" class="muted rounded-full px-3 py-1.5 hover:opacity-70">Terms</a>
+        <a href="#privacy" class="muted rounded-full px-3 py-1.5 hover:opacity-70">Privacy</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="mx-auto max-w-5xl px-5 pb-16 pt-16 text-center md:pt-24">
+      <span class="chip inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold">
+        <span class="h-2 w-2 rounded-full" style="background:#12b886" aria-hidden="true"></span>
+        Official Developer &amp; Integration Portal
+      </span>
+
+      <h1 class="mt-6 text-5xl font-extrabold tracking-[-0.03em] sm:text-7xl">Weather Daily</h1>
+      <p class="mx-auto mt-4 max-w-2xl text-2xl font-semibold leading-snug tracking-tight sm:text-3xl" style="color:var(--primary)">
+        Automated Daily Weather Intelligence &amp; AI Visual Forecasts
+      </p>
+      <p class="muted mx-auto mt-6 max-w-xl text-lg leading-relaxed">
+        Weather Daily delivers localized weather updates, forecasts, and visual summaries every day, so social media creators and communities can share a clear, good-looking forecast without building it by hand.
+      </p>
+
+      <div class="mt-9 flex flex-wrap justify-center gap-3">
+        <a href="#features" class="btn rounded-full px-7 py-3 font-semibold transition">Explore features</a>
+        <a href="#privacy" class="btn-tonal rounded-full px-7 py-3 font-semibold transition">Privacy policy</a>
+      </div>
+
+      <div class="sky-card mx-auto mt-14 max-w-md rounded-[32px] p-7 text-left" role="img" aria-label="Sample daily forecast card">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-sm opacity-80">Today · Sample forecast</p>
+            <p class="mt-1 text-lg font-semibold">Your city</p>
+          </div>
+          <span class="text-5xl" aria-hidden="true">⛅</span>
+        </div>
+        <p class="mt-5 text-7xl font-extrabold tracking-tight">28°<span class="text-3xl font-semibold opacity-80">C</span></p>
+        <p class="mt-1 opacity-90">Partly cloudy, light breeze</p>
+        <div class="mt-6 grid grid-cols-4 gap-2 text-center text-sm">
+          <div class="pill rounded-2xl py-3"><p class="opacity-80">9am</p><p class="my-1 text-xl" aria-hidden="true">☀️</p><p class="font-semibold">27°</p></div>
+          <div class="pill rounded-2xl py-3"><p class="opacity-80">1pm</p><p class="my-1 text-xl" aria-hidden="true">⛅</p><p class="font-semibold">31°</p></div>
+          <div class="pill rounded-2xl py-3"><p class="opacity-80">5pm</p><p class="my-1 text-xl" aria-hidden="true">🌦️</p><p class="font-semibold">29°</p></div>
+          <div class="pill rounded-2xl py-3"><p class="opacity-80">9pm</p><p class="my-1 text-xl" aria-hidden="true">🌙</p><p class="font-semibold">26°</p></div>
+        </div>
+        <p class="pill mt-5 rounded-2xl px-4 py-3 text-sm">“Sunny start, a shower around 5pm. Pack a light umbrella.”</p>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="mx-auto max-w-5xl px-5 py-16">
+      <div class="text-center">
+        <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">From forecast to post, automatically</h2>
+        <p class="muted mx-auto mt-3 max-w-xl text-lg">Three parts working together so your daily weather update is accurate, visual, and ready to publish.</p>
+      </div>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        <article class="surface rounded-[28px] p-7">
+          <div class="ico" style="background:var(--blue-c)" aria-hidden="true">🛰️</div>
+          <h3 class="mt-5 text-xl font-bold tracking-tight">Real-Time Meteorological Data</h3>
+          <p class="muted mt-2 leading-relaxed">Powered by accurate global weather models, giving you current conditions and hour-by-hour forecasts for the places your audience cares about.</p>
+        </article>
+        <article class="surface rounded-[28px] p-7">
+          <div class="ico" style="background:var(--amber-c)" aria-hidden="true">🎨</div>
+          <h3 class="mt-5 text-xl font-bold tracking-tight">AI-Generated Visuals</h3>
+          <p class="muted mt-2 leading-relaxed">Automated daily weather graphics and localized captions, created for you each morning so every post looks consistent and on-brand.</p>
+        </article>
+        <article class="surface rounded-[28px] p-7">
+          <div class="ico" style="background:var(--teal-c)" aria-hidden="true">📲</div>
+          <h3 class="mt-5 text-xl font-bold tracking-tight">Seamless Social Publishing</h3>
+          <p class="muted mt-2 leading-relaxed">Direct integration with the TikTok Content Posting API for creator workflows. Review your content, approve it, and publish from your own account.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Legal -->
+    <section id="legal" class="mx-auto max-w-3xl px-5 py-16">
+      <div class="text-center">
+        <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Legal &amp; compliance</h2>
+        <p class="muted mt-3 text-lg">Plain-language terms and privacy information for Weather Daily users and integration reviewers.</p>
+      </div>
+
+      <div class="surface mt-10 rounded-[32px] p-6 sm:p-9">
+        <div role="tablist" aria-label="Legal documents" class="tabs inline-flex gap-1 rounded-full p-1">
+          <a id="tab-terms" href="#terms" role="tab" aria-controls="terms" aria-selected="true" class="tab rounded-full px-5 py-2 text-sm font-semibold transition">Terms of Service</a>
+          <a id="tab-privacy" href="#privacy" role="tab" aria-controls="privacy" aria-selected="false" class="tab rounded-full px-5 py-2 text-sm font-semibold transition">Privacy Policy</a>
+        </div>
+
+        <div id="terms" role="tabpanel" aria-labelledby="tab-terms" class="prose-legal mt-6">
+          <h3 class="!mt-0 !text-2xl">Terms of Service</h3>
+          <p class="text-sm">Last updated: December 9, 2026</p>
+
+          <h3>1. About the service</h3>
+          <p>Weather Daily provides automated weather forecasts, AI-generated weather visuals, and localized captions. By using Weather Daily, you agree to these terms.</p>
+
+          <h3>2. Informational purposes only</h3>
+          <p>All forecasts and content are provided for informational purposes. Weather conditions can change quickly and forecasts may be inaccurate. Do not rely on Weather Daily for safety-critical, emergency, or professional decisions. Always follow official warnings from your local meteorological agency.</p>
+
+          <h3>3. Your accounts and content</h3>
+          <ul>
+            <li>You retain full ownership of your social media accounts and anything you publish through them.</li>
+            <li>Weather Daily publishes content to your connected account only after you give explicit authorization.</li>
+            <li>You are responsible for reviewing content and for complying with the terms and community guidelines of each platform you use, including TikTok.</li>
+          </ul>
+
+          <h3>4. Acceptable use</h3>
+          <p>You agree not to misuse the service, attempt to disrupt it, or use it to publish unlawful, misleading, or harmful content.</p>
+
+          <h3>5. Availability and liability</h3>
+          <p>The service is provided “as is” and “as available.” To the fullest extent permitted by law, Weather Daily is not liable for losses arising from the use of, or inability to use, the service or its forecasts.</p>
+
+          <h3>6. Changes and contact</h3>
+          <p>We may update these terms from time to time; continued use means you accept the updated terms. Questions? Contact us by opening an issue on our <a href="https://github.com/lofiartofficial-pixel/weather-daily/issues">GitHub page</a>.</p>
+        </div>
+
+        <div id="privacy" role="tabpanel" aria-labelledby="tab-privacy" class="prose-legal mt-6" hidden>
+          <h3 class="!mt-0 !text-2xl">Privacy Policy</h3>
+          <p class="text-sm">Last updated: December 9, 2026</p>
+
+          <h3>1. Our commitment</h3>
+          <p>Weather Daily does not sell or share personal user data with third parties.</p>
+
+          <h3>2. What we collect</h3>
+          <p>We collect only the minimal OAuth tokens required for the TikTok Content Posting API integration. These tokens let Weather Daily publish content to your account after you authorize it. We do not collect your TikTok password.</p>
+
+          <h3>3. How we use it</h3>
+          <ul>
+            <li>OAuth tokens are used solely to post content you have authorized.</li>
+            <li>We do not use your data for advertising, profiling, or any unrelated purpose.</li>
+          </ul>
+
+          <h3>4. Revoking access</h3>
+          <p>You can revoke Weather Daily’s access at any time through your TikTok account settings (Settings and privacy → Security &amp; permissions → Apps and services). Once revoked, our stored tokens become invalid and we can no longer post on your behalf.</p>
+
+          <h3>5. Data retention and security</h3>
+          <p>We keep tokens only as long as needed to provide the service and take reasonable measures to protect them. You can ask us to delete any data we hold about you.</p>
+
+          <h3>6. Contact</h3>
+          <p>For privacy questions or deletion requests, open an issue on our <a href="https://github.com/lofiartofficial-pixel/weather-daily/issues">GitHub page</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="border-top:1px solid var(--line)">
+    <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-5 py-8 text-xs md:flex-row">
+      <p class="muted">Copyright © 2026 Weather Daily. All rights reserved.</p>
+      <nav class="muted flex flex-wrap justify-center gap-x-6 gap-y-2 font-medium" aria-label="Footer">
+        <a href="#home" class="hover:opacity-70">Home</a>
+        <a href="#features" class="hover:opacity-70">Features</a>
+        <a href="#terms" class="hover:opacity-70">Terms of Service</a>
+        <a href="#privacy" class="hover:opacity-70">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Switch legal tabs from the URL hash (#terms / #privacy). Without JS, both stay visible.
+    (function () {
+      var panels = { terms: document.getElementById('terms'), privacy: document.getElementById('privacy') };
+      var tabs = { terms: document.getElementById('tab-terms'), privacy: document.getElementById('tab-privacy') };
+      function show(name) {
+        Object.keys(panels).forEach(function (k) {
+          panels[k].hidden = k !== name;
+          tabs[k].setAttribute('aria-selected', k === name ? 'true' : 'false');
+        });
+      }
+      function route() {
+        var h = location.hash.replace('#', '');
+        if (panels[h]) { show(h); document.getElementById('legal').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        else if (!location.hash) { show('terms'); }
+      }
+      window.addEventListener('hashchange', route);
+      route();
+    })();
+  </script>
+</body>
+</html>
